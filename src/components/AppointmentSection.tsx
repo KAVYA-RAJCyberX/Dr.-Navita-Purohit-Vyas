@@ -1,15 +1,15 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { Calendar, Clock, User, Mail, Phone, MessageSquare, CheckCircle, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Calendar as CalendarComponent } from "@/components/ui/calendar";
+import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { format } from "date-fns";
-import { cn } from "@/lib/utils";
+import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
+import { format } from "date-fns";
+import { motion } from "framer-motion";
+import { ArrowRight, Calendar, CheckCircle, Clock, Mail, MessageSquare, Phone, User } from "lucide-react";
+import { useState } from "react";
 
 const timeSlots = [
   "09:00 AM", "09:30 AM", "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM",
@@ -64,16 +64,52 @@ export const AppointmentSection = () => {
 
     setIsLoading(true);
 
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    try {
+      // 1. Format the date properly for MySQL (YYYY-MM-DD)
+      const mysqlDate = format(date, 'yyyy-MM-dd');
 
-    setIsLoading(false);
-    setIsSubmitted(true);
+      // 2. Combine Service, Time, and Message into the "Reason" field for the database
+      const combinedReason = `Service: ${service} | Time: ${time} | Notes: ${formData.message || "None"}`;
 
-    toast({
-      title: "Appointment Booked!",
-      description: `Your appointment has been scheduled for ${format(date, "PPP")} at ${time}.`,
-    });
+      // 3. Send the actual data to your Node.js backend
+      const response = await fetch('http://localhost:5000/api/book', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          date: mysqlDate,
+          reason: combinedReason,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Failed to connect to the server');
+      }
+
+      // 4. On Success, trigger the UI changes
+      setIsSubmitted(true);
+      toast({
+        title: "Appointment Booked!",
+        description: `Your appointment has been scheduled for ${format(date, "PPP")} at ${time}.`,
+      });
+
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : "Make sure your backend server is running on port 5000.";
+      console.error("Booking Error:", error);
+      toast({
+        title: "Booking Failed",
+        description: errorMessage,
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   if (isSubmitted) {
@@ -121,6 +157,7 @@ export const AppointmentSection = () => {
 
   return (
     <section id="appointment" className="py-20 bg-gradient-to-br from-teal-light via-background to-mint">
+      {/* ... (The rest of your beautiful UI code remains exactly the same below here!) ... */}
       <div className="container">
         {/* Section header */}
         <motion.div
