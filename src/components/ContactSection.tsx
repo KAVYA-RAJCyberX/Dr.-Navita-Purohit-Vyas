@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { MapPin, Phone, Mail, Clock, Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const contactInfo = [
   {
@@ -223,12 +224,12 @@ export const Footer = () => {
             © {currentYear} Dr. Navita Purohit Vyas. All rights reserved.
           </p>
           <div className="flex gap-6">
-            <a href="#" className="text-primary-foreground/50 hover:text-teal transition-colors text-sm">
+            <Link to="/privacy-policy" className="text-primary-foreground/50 hover:text-teal transition-colors text-sm">
               Privacy Policy
-            </a>
-            <a href="#" className="text-primary-foreground/50 hover:text-teal transition-colors text-sm">
+            </Link>
+            <Link to="/terms" className="text-primary-foreground/50 hover:text-teal transition-colors text-sm">
               Terms of Service
-            </a>
+            </Link>
           </div>
         </div>
       </div>
