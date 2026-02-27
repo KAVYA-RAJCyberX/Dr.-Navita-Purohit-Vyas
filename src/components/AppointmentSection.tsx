@@ -1,3 +1,10 @@
+import { z } from "zod";
+import { useForm, Controller } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
+import { format } from "date-fns";
+import { motion } from "framer-motion";
+import { ArrowRight, Calendar, CheckCircle, Clock, Mail, MessageSquare, Phone, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 import { Input } from "@/components/ui/input";
@@ -6,10 +13,26 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
-import { format } from "date-fns";
-import { motion } from "framer-motion";
-import { ArrowRight, Calendar, CheckCircle, Clock, Mail, MessageSquare, Phone, User } from "lucide-react";
-import { useState } from "react";
+import { SERVICE_LIST } from "@/data/services";
+
+// ─── Zod Schema ───────────────────────────────────────────────────────────────
+
+const appointmentSchema = z.object({
+  name: z.string().min(2, "Please enter your full name"),
+  email: z.string().email("Please enter a valid email address"),
+  phone: z
+    .string()
+    .min(10, "Phone number must be at least 10 digits")
+    .regex(/^[0-9+\-\s()]+$/, "Please enter a valid phone number"),
+  message: z.string().optional(),
+  date: z.date({ required_error: "Please select a date" }),
+  time: z.string().min(1, "Please select a time slot"),
+  service: z.string().min(1, "Please select a service"),
+});
+
+type AppointmentFormData = z.infer<typeof appointmentSchema>;
+
+// ─── Constants ────────────────────────────────────────────────────────────────
 
 const timeSlots = [
   "09:00 AM", "09:30 AM", "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM",
@@ -17,102 +40,73 @@ const timeSlots = [
   "05:00 PM", "05:30 PM", "06:00 PM",
 ];
 
-const services = [
-  "Post-Stroke Shoulder Pain",
-  "Spasticity Management",
-  "Cancer Pain",
-  "USG-Guided Pain Management",
-  "Regenerative Medicine (PRP)",
-  "Spine Pain: Back & Neck",
-  "Chronic Pelvic Pain",
-  "Joint & Muscle Injuries",
-  "Headache & Migraine",
-  "Neuropathic Pain Relief",
-  "Myofascial Pain Therapy",
-  "Fibromyalgia Care",
-  "Osteoarthritis Management",
-  "Palliative Care",
-  "Neurorehabilitation",
-  "Other",
-];
+// Use service names from the central data layer + "Other"
+const serviceNames = [...SERVICE_LIST.map((s) => s.name), "Other"];
+
+// ─── Field Error Helper ───────────────────────────────────────────────────────
+
+const FieldError = ({ message }: { message?: string }) =>
+  message ? <p className="text-xs text-destructive mt-1">{message}</p> : null;
+
+// ─── Component ───────────────────────────────────────────────────────────────
 
 export const AppointmentSection = () => {
   const { toast } = useToast();
-  const [date, setDate] = useState<Date>();
-  const [time, setTime] = useState<string>();
-  const [service, setService] = useState<string>();
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    message: "",
+  const [submittedData, setSubmittedData] = useState<{
+    name: string;
+    email: string;
+    date: Date;
+    time: string;
+  } | null>(null);
+
+  const {
+    register,
+    handleSubmit,
+    control,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm<AppointmentFormData>({
+    resolver: zodResolver(appointmentSchema),
   });
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    if (!date || !time || !service || !formData.name || !formData.email || !formData.phone) {
-      toast({
-        title: "Missing Information",
-        description: "Please fill in all required fields.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    setIsLoading(true);
+  const onSubmit = async (data: AppointmentFormData) => {
+    const apiUrl = import.meta.env.VITE_API_URL ?? "";
+    const mysqlDate = format(data.date, "yyyy-MM-dd");
+    const combinedReason = `Service: ${data.service} | Time: ${data.time} | Notes: ${data.message || "None"}`;
 
     try {
-      // 1. Format the date properly for MySQL (YYYY-MM-DD)
-      const mysqlDate = format(date, 'yyyy-MM-dd');
-
-      // 2. Combine Service, Time, and Message into the "Reason" field for the database
-      const combinedReason = `Service: ${service} | Time: ${time} | Notes: ${formData.message || "None"}`;
-
-      // 3. Send the actual data to your Node.js backend
-      const response = await fetch('http://localhost:5000/api/book', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+      const response = await fetch(`${apiUrl}/api/book`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
+          name: data.name,
+          email: data.email,
+          phone: data.phone,
           date: mysqlDate,
           reason: combinedReason,
         }),
       });
 
-      const data = await response.json();
+      const json = await response.json();
+      if (!response.ok) throw new Error(json.message || "Failed to book appointment");
 
-      if (!response.ok) {
-        throw new Error(data.message || 'Failed to connect to the server');
-      }
-
-      // 4. On Success, trigger the UI changes
+      setSubmittedData({ name: data.name, email: data.email, date: data.date, time: data.time });
       setIsSubmitted(true);
       toast({
         title: "Appointment Booked!",
-        description: `Your appointment has been scheduled for ${format(date, "PPP")} at ${time}.`,
+        description: `Scheduled for ${format(data.date, "PPP")} at ${data.time}.`,
       });
-
     } catch (error: unknown) {
-      const errorMessage = error instanceof Error ? error.message : "Make sure your backend server is running on port 5000.";
+      const msg = error instanceof Error ? error.message : "Please ensure the backend server is running.";
       console.error("Booking Error:", error);
-      toast({
-        title: "Booking Failed",
-        description: errorMessage,
-        variant: "destructive",
-      });
-    } finally {
-      setIsLoading(false);
+      toast({ title: "Booking Failed", description: msg, variant: "destructive" });
     }
   };
 
-  if (isSubmitted) {
+  // ── Success screen ──────────────────────────────────────────────────────────
+
+  if (isSubmitted && submittedData) {
     return (
       <section id="appointment" className="py-20 bg-gradient-to-br from-teal-light via-background to-mint">
         <div className="container">
@@ -128,12 +122,12 @@ export const AppointmentSection = () => {
               Appointment Confirmed!
             </h2>
             <p className="text-muted-foreground mb-6">
-              Thank you, {formData.name}! Your appointment has been scheduled for{" "}
-              <strong className="text-foreground">{date && format(date, "PPP")}</strong> at{" "}
-              <strong className="text-foreground">{time}</strong>.
+              Thank you, {submittedData.name}! Your appointment has been scheduled for{" "}
+              <strong className="text-foreground">{format(submittedData.date, "PPP")}</strong> at{" "}
+              <strong className="text-foreground">{submittedData.time}</strong>.
             </p>
             <p className="text-sm text-muted-foreground mb-8">
-              A confirmation email has been sent to <strong>{formData.email}</strong>.
+              A confirmation email has been sent to <strong>{submittedData.email}</strong>.
               Our team will contact you shortly to confirm the details.
             </p>
             <Button
@@ -141,10 +135,8 @@ export const AppointmentSection = () => {
               size="lg"
               onClick={() => {
                 setIsSubmitted(false);
-                setDate(undefined);
-                setTime(undefined);
-                setService(undefined);
-                setFormData({ name: "", email: "", phone: "", message: "" });
+                setSubmittedData(null);
+                reset();
               }}
             >
               Book Another Appointment
@@ -155,9 +147,10 @@ export const AppointmentSection = () => {
     );
   }
 
+  // ── Form ────────────────────────────────────────────────────────────────────
+
   return (
     <section id="appointment" className="py-20 bg-gradient-to-br from-teal-light via-background to-mint">
-      {/* ... (The rest of your beautiful UI code remains exactly the same below here!) ... */}
       <div className="container">
         {/* Section header */}
         <motion.div
@@ -184,9 +177,9 @@ export const AppointmentSection = () => {
           viewport={{ once: true }}
           className="max-w-4xl mx-auto"
         >
-          <form onSubmit={handleSubmit} className="bg-card rounded-3xl p-8 md:p-12 shadow-card">
+          <form onSubmit={handleSubmit(onSubmit)} className="bg-card rounded-3xl p-8 md:p-12 shadow-card">
             <div className="grid md:grid-cols-2 gap-8">
-              {/* Left column - Personal info */}
+              {/* Left column — Personal info */}
               <div className="space-y-6">
                 <h3 className="font-display text-xl font-semibold text-foreground mb-4">
                   Personal Information
@@ -199,12 +192,14 @@ export const AppointmentSection = () => {
                     Full Name *
                   </label>
                   <Input
+                    {...register("name")}
                     placeholder="Enter your full name"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="h-12 rounded-xl border-border focus:border-teal focus:ring-teal"
-                    required
+                    className={cn(
+                      "h-12 rounded-xl border-border focus:border-teal focus:ring-teal",
+                      errors.name && "border-destructive"
+                    )}
                   />
+                  <FieldError message={errors.name?.message} />
                 </div>
 
                 {/* Email */}
@@ -214,13 +209,15 @@ export const AppointmentSection = () => {
                     Email Address *
                   </label>
                   <Input
+                    {...register("email")}
                     type="email"
                     placeholder="Enter your email"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="h-12 rounded-xl border-border focus:border-teal focus:ring-teal"
-                    required
+                    className={cn(
+                      "h-12 rounded-xl border-border focus:border-teal focus:ring-teal",
+                      errors.email && "border-destructive"
+                    )}
                   />
+                  <FieldError message={errors.email?.message} />
                 </div>
 
                 {/* Phone */}
@@ -230,13 +227,15 @@ export const AppointmentSection = () => {
                     Phone Number *
                   </label>
                   <Input
+                    {...register("phone")}
                     type="tel"
                     placeholder="Enter your phone number"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="h-12 rounded-xl border-border focus:border-teal focus:ring-teal"
-                    required
+                    className={cn(
+                      "h-12 rounded-xl border-border focus:border-teal focus:ring-teal",
+                      errors.phone && "border-destructive"
+                    )}
                   />
+                  <FieldError message={errors.phone?.message} />
                 </div>
 
                 {/* Message */}
@@ -246,15 +245,14 @@ export const AppointmentSection = () => {
                     Additional Notes
                   </label>
                   <Textarea
+                    {...register("message")}
                     placeholder="Describe your symptoms or any specific concerns..."
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     className="min-h-[120px] rounded-xl border-border focus:border-teal focus:ring-teal resize-none"
                   />
                 </div>
               </div>
 
-              {/* Right column - Appointment details */}
+              {/* Right column — Appointment details */}
               <div className="space-y-6">
                 <h3 className="font-display text-xl font-semibold text-foreground mb-4">
                   Appointment Details
@@ -265,18 +263,30 @@ export const AppointmentSection = () => {
                   <label className="text-sm font-medium text-foreground">
                     Select Service *
                   </label>
-                  <Select value={service} onValueChange={setService}>
-                    <SelectTrigger className="h-12 rounded-xl border-border focus:border-teal focus:ring-teal">
-                      <SelectValue placeholder="Choose a service" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {services.map((s) => (
-                        <SelectItem key={s} value={s}>
-                          {s}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  <Controller
+                    name="service"
+                    control={control}
+                    render={({ field }) => (
+                      <Select value={field.value} onValueChange={field.onChange}>
+                        <SelectTrigger
+                          className={cn(
+                            "h-12 rounded-xl border-border focus:border-teal focus:ring-teal",
+                            errors.service && "border-destructive"
+                          )}
+                        >
+                          <SelectValue placeholder="Choose a service" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {serviceNames.map((s) => (
+                            <SelectItem key={s} value={s}>
+                              {s}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    )}
+                  />
+                  <FieldError message={errors.service?.message} />
                 </div>
 
                 {/* Date picker */}
@@ -285,32 +295,39 @@ export const AppointmentSection = () => {
                     <Calendar className="w-4 h-4 text-teal" />
                     Select Date *
                   </label>
-                  <Popover>
-                    <PopoverTrigger asChild>
-                      <Button
-                        variant="outline"
-                        className={cn(
-                          "w-full h-12 justify-start text-left font-normal rounded-xl border-border hover:border-teal",
-                          !date && "text-muted-foreground"
-                        )}
-                      >
-                        <Calendar className="mr-2 h-4 w-4" />
-                        {date ? format(date, "PPP") : "Pick a date"}
-                      </Button>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0" align="start">
-                      <CalendarComponent
-                        mode="single"
-                        selected={date}
-                        onSelect={setDate}
-                        disabled={(date) =>
-                          date < new Date() || date.getDay() === 0
-                        }
-                        initialFocus
-                        className="pointer-events-auto"
-                      />
-                    </PopoverContent>
-                  </Popover>
+                  <Controller
+                    name="date"
+                    control={control}
+                    render={({ field }) => (
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            className={cn(
+                              "w-full h-12 justify-start text-left font-normal rounded-xl border-border hover:border-teal",
+                              !field.value && "text-muted-foreground",
+                              errors.date && "border-destructive"
+                            )}
+                          >
+                            <Calendar className="mr-2 h-4 w-4" />
+                            {field.value ? format(field.value, "PPP") : "Pick a date"}
+                          </Button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="start">
+                          <CalendarComponent
+                            mode="single"
+                            selected={field.value}
+                            onSelect={field.onChange}
+                            disabled={(d) => d < new Date() || d.getDay() === 0}
+                            initialFocus
+                            className="pointer-events-auto"
+                          />
+                        </PopoverContent>
+                      </Popover>
+                    )}
+                  />
+                  <FieldError message={errors.date?.message} />
                 </div>
 
                 {/* Time slot selection */}
@@ -319,23 +336,30 @@ export const AppointmentSection = () => {
                     <Clock className="w-4 h-4 text-teal" />
                     Select Time *
                   </label>
-                  <div className="grid grid-cols-3 gap-2">
-                    {timeSlots.map((slot) => (
-                      <button
-                        key={slot}
-                        type="button"
-                        onClick={() => setTime(slot)}
-                        className={cn(
-                          "py-2 px-3 text-sm rounded-lg border transition-all duration-200",
-                          time === slot
-                            ? "bg-teal text-primary-foreground border-teal"
-                            : "bg-background border-border hover:border-teal hover:bg-teal-light"
-                        )}
-                      >
-                        {slot}
-                      </button>
-                    ))}
-                  </div>
+                  <Controller
+                    name="time"
+                    control={control}
+                    render={({ field }) => (
+                      <div className="grid grid-cols-3 gap-2">
+                        {timeSlots.map((slot) => (
+                          <button
+                            key={slot}
+                            type="button"
+                            onClick={() => field.onChange(slot)}
+                            className={cn(
+                              "py-2 px-3 text-sm rounded-lg border transition-all duration-200",
+                              field.value === slot
+                                ? "bg-teal text-primary-foreground border-teal"
+                                : "bg-background border-border hover:border-teal hover:bg-teal-light"
+                            )}
+                          >
+                            {slot}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  />
+                  <FieldError message={errors.time?.message} />
                 </div>
 
                 {/* Submit button */}
@@ -344,12 +368,10 @@ export const AppointmentSection = () => {
                   variant="hero"
                   size="xl"
                   className="w-full mt-4"
-                  disabled={isLoading}
+                  disabled={isSubmitting}
                 >
-                  {isLoading ? (
-                    <>
-                      <span className="animate-pulse">Booking...</span>
-                    </>
+                  {isSubmitting ? (
+                    <span className="animate-pulse">Booking...</span>
                   ) : (
                     <>
                       Confirm Appointment
