@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { MapPin, Phone, Mail, Clock, Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
 import { Link } from "react-router-dom";
+import { SOCIAL_LINKS } from "@/config/social";
 
 const contactInfo = [
   {
@@ -32,12 +33,15 @@ const contactInfo = [
   },
 ];
 
-const socialLinks = [
-  { icon: Facebook, href: "#", label: "Facebook" },
-  { icon: Instagram, href: "#", label: "Instagram" },
-  { icon: Linkedin, href: "#", label: "LinkedIn" },
-  { icon: Youtube, href: "#", label: "YouTube" },
+const socialConfig = [
+  { key: "facebook" as const, icon: Facebook, label: "Facebook" },
+  { key: "instagram" as const, icon: Instagram, label: "Instagram" },
+  { key: "linkedin" as const, icon: Linkedin, label: "LinkedIn" },
+  { key: "youtube" as const, icon: Youtube, label: "YouTube" },
 ];
+
+// Only include icons where a URL has been configured
+const activeSocialLinks = socialConfig.filter((s) => SOCIAL_LINKS[s.key]);
 
 export const ContactSection = () => {
   return (
@@ -151,10 +155,12 @@ export const Footer = () => {
               Dedicated to providing advanced, evidence-based pain relief solutions with over 22 years of experience.
             </p>
             <div className="flex gap-3">
-              {socialLinks.map((social) => (
+              {activeSocialLinks.map((social) => (
                 <a
                   key={social.label}
-                  href={social.href}
+                  href={SOCIAL_LINKS[social.key]}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-teal transition-colors"
                   aria-label={social.label}
                 >
