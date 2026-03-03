@@ -117,14 +117,14 @@ export const ContactSection = () => {
             className="rounded-2xl overflow-hidden shadow-card h-[400px] lg:h-auto"
           >
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3769.8577889857693!2d72.82825531490182!3d19.127439987063!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b63aceef0c69%3A0x2aa80cf2287dfa3b!2sKokilaben%20Dhirubhai%20Ambani%20Hospital!5e0!3m2!1sen!2sin!4v1650000000000!5m2!1sen!2sin"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3769.414658407765!2d72.82876827520732!3d19.13618518202696!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b63aceef0c69%3A0x2aa80cf2287dfa3b!2sKokilaben%20Dhirubhai%20Ambani%20Hospital%20%26%20Medical%20Research%20Institute!5e0!3m2!1sen!2sin!4v1709459400000!5m2!1sen!2sin"
               width="100%"
               height="100%"
               style={{ border: 0, minHeight: "400px" }}
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Clinic Location"
+              title="Kokilaben Dhirubhai Ambani Hospital, Andheri West, Mumbai"
             />
           </motion.div>
         </div>

@@ -12,6 +12,110 @@ export interface Service {
 
 export const SERVICE_LIST: Service[] = [
   {
+    slug: "usg-guided-pain-management",
+    name: "USG-Guided Pain Management",
+    shortDescription: "Precise, radiation-free ultrasound-guided interventional procedures for accurate pain relief.",
+    fullDescription:
+      "Ultrasound-guided pain management uses real-time imaging to place injections with pinpoint accuracy, improving outcomes and reducing risk. Dr. Navita Purohit Vyas has performed over 10,000 ultrasound-guided procedures. This radiation-free technique enables precise nerve blocks, joint injections, and soft tissue treatments. [Content to be updated by Dr. Navita]",
+    benefits: [
+      "Radiation-free, real-time precision",
+      "Higher accuracy than landmark-guided techniques",
+      "Reduced risk of complications",
+      "Suitable for a wide range of pain conditions",
+    ],
+    image:
+      "https://uat-icareheal.s3.ap-south-1.amazonaws.com/uatwebcontent/SERVICEPHOTO_ID_10295_CID_918_Ultrasound-Guided%20Interventional%20Pain%20Management.png",
+    seoTitle: "Ultrasound-Guided Pain Management in Mumbai | Dr. Navita Purohit Vyas",
+    seoDescription:
+      "Precision USG-guided nerve blocks and pain injections at Kokilaben Hospital. 10,000+ procedures by Dr. Navita Purohit Vyas. Book your consultation.",
+    keywords: [
+      "ultrasound guided pain management mumbai",
+      "usg guided nerve block mumbai",
+      "interventional pain management andheri",
+    ],
+  },
+  {
+    slug: "spine-pain-back-and-neck",
+    name: "Spine Pain: Back & Neck",
+    shortDescription: "Advanced treatment for chronic back and neck pain using minimally invasive techniques.",
+    fullDescription:
+      "Back and neck pain are among the most common and debilitating conditions. Dr. Navita Purohit Vyas offers a comprehensive range of spine pain treatments including epidural steroid injections, facet joint blocks, radiofrequency ablation, and PRP therapy, tailored to each patient's specific diagnosis. [Content to be updated by Dr. Navita]",
+    benefits: [
+      "Comprehensive diagnosis and treatment",
+      "Minimally invasive procedures",
+      "Radiofrequency ablation for long-term relief",
+      "Avoids unnecessary surgery",
+    ],
+    image:
+      "https://uat-icareheal.s3.ap-south-1.amazonaws.com/uatwebcontent/SERVICEPHOTO_ID_10297_CID_918.png",
+    seoTitle: "Back & Neck Pain Treatment in Mumbai | Dr. Navita Purohit Vyas",
+    seoDescription:
+      "Advanced treatment for chronic back and neck pain at Kokilaben Hospital, Mumbai. Epidural injections, RFA, PRP by Dr. Navita Purohit Vyas.",
+    keywords: [
+      "back pain specialist mumbai",
+      "neck pain treatment andheri",
+      "spine pain doctor mumbai",
+      "epidural injection mumbai",
+    ],
+  },
+  {
+    slug: "joint-and-muscle-injuries",
+    name: "Joint & Muscle Injuries",
+    shortDescription: "Expert care for sports injuries, arthritis, and musculoskeletal conditions.",
+    fullDescription:
+      "Joint and muscle injuries — whether from sports, overuse, or degeneration — require an accurate diagnosis and targeted treatment. Dr. Navita Purohit Vyas uses ultrasound-guided injections, PRP therapy, and prolotherapy for conditions including shoulder, knee, hip, and ankle pain. [Content to be updated by Dr. Navita]",
+    benefits: [
+      "Ultrasound-guided precision injections",
+      "PRP for regenerative healing",
+      "Sports injury expertise",
+      "Minimally invasive — no surgery",
+    ],
+    image:
+      "https://uat-icareheal.s3.ap-south-1.amazonaws.com/uatwebcontent/SERVICEPHOTO_ID_10299_CID_918.png",
+    seoTitle: "Joint & Muscle Pain Treatment in Mumbai | Dr. Navita Purohit Vyas",
+    seoDescription:
+      "Expert care for joint pain, arthritis, and sports injuries in Mumbai. Ultrasound-guided injections and PRP by Dr. Navita Purohit Vyas.",
+    keywords: ["joint pain treatment mumbai", "sports injury specialist andheri", "muscle pain doctor mumbai"],
+  },
+  {
+    slug: "chronic-pelvic-pain",
+    name: "Chronic Pelvic Pain",
+    shortDescription: "Comprehensive approach to managing persistent pelvic pain conditions.",
+    fullDescription:
+      "Chronic pelvic pain is a complex condition that affects quality of life and is often under-diagnosed. Dr. Navita Purohit Vyas provides a multi-disciplinary approach including diagnostic nerve blocks, pelvic floor pain interventions, and neuromodulation techniques for lasting relief. [Content to be updated by Dr. Navita]",
+    benefits: [
+      "Multi-disciplinary diagnostic approach",
+      "Targeted nerve block procedures",
+      "Neuromodulation options",
+      "Compassionate and thorough evaluation",
+    ],
+    image:
+      "https://uat-icareheal.s3.ap-south-1.amazonaws.com/uatwebcontent/SERVICEPHOTO_ID_10298_CID_918.png",
+    seoTitle: "Chronic Pelvic Pain Treatment in Mumbai | Dr. Navita Purohit Vyas",
+    seoDescription:
+      "Expert treatment for chronic pelvic pain at Kokilaben Hospital, Mumbai. Nerve blocks and neuromodulation by Dr. Navita Purohit Vyas.",
+    keywords: ["chronic pelvic pain mumbai", "pelvic pain specialist andheri", "pelvic nerve block mumbai"],
+  },
+  {
+    slug: "cancer-pain",
+    name: "Cancer Pain",
+    shortDescription: "Comprehensive pain relief for cancer patients, enhancing quality of life during treatment.",
+    fullDescription:
+      "Cancer pain is complex and requires a highly individualised approach. Dr. Navita Purohit Vyas offers comprehensive pain management for oncology patients including opioid therapy optimisation, nerve blocks, epidural analgesia, and palliative interventions to maximise comfort and quality of life throughout the cancer journey. [Content to be updated by Dr. Navita]",
+    benefits: [
+      "Evidence-based cancer pain protocols",
+      "Improved comfort during treatment",
+      "Coordination with oncology team",
+      "Compassionate, patient-centred care",
+    ],
+    image:
+      "https://uat-icareheal.s3.ap-south-1.amazonaws.com/uatwebcontent/SERVICEPHOTO_ID_10868_CID_918.png",
+    seoTitle: "Cancer Pain Management in Mumbai | Dr. Navita Purohit Vyas",
+    seoDescription:
+      "Specialised cancer pain relief at Kokilaben Hospital, Mumbai. Dr. Navita Purohit Vyas provides compassionate, evidence-based cancer pain management.",
+    keywords: ["cancer pain management mumbai", "palliative pain relief mumbai", "cancer pain specialist andheri"],
+  },
+  {
     slug: "post-stroke-shoulder-pain",
     name: "Post-Stroke Shoulder Pain",
     shortDescription: "Specialized treatment for shoulder pain following stroke, improving mobility and reducing discomfort.",
@@ -50,48 +154,6 @@ export const SERVICE_LIST: Service[] = [
     keywords: ["spasticity treatment mumbai", "muscle stiffness specialist mumbai", "botox for spasticity mumbai"],
   },
   {
-    slug: "cancer-pain",
-    name: "Cancer Pain",
-    shortDescription: "Comprehensive pain relief for cancer patients, enhancing quality of life during treatment.",
-    fullDescription:
-      "Cancer pain is complex and requires a highly individualised approach. Dr. Navita Purohit Vyas offers comprehensive pain management for oncology patients including opioid therapy optimisation, nerve blocks, epidural analgesia, and palliative interventions to maximise comfort and quality of life throughout the cancer journey. [Content to be updated by Dr. Navita]",
-    benefits: [
-      "Evidence-based cancer pain protocols",
-      "Improved comfort during treatment",
-      "Coordination with oncology team",
-      "Compassionate, patient-centred care",
-    ],
-    image:
-      "https://uat-icareheal.s3.ap-south-1.amazonaws.com/uatwebcontent/SERVICEPHOTO_ID_10868_CID_918.png",
-    seoTitle: "Cancer Pain Management in Mumbai | Dr. Navita Purohit Vyas",
-    seoDescription:
-      "Specialised cancer pain relief at Kokilaben Hospital, Mumbai. Dr. Navita Purohit Vyas provides compassionate, evidence-based cancer pain management.",
-    keywords: ["cancer pain management mumbai", "palliative pain relief mumbai", "cancer pain specialist andheri"],
-  },
-  {
-    slug: "usg-guided-pain-management",
-    name: "USG-Guided Pain Management",
-    shortDescription: "Precise, radiation-free ultrasound-guided interventional procedures for accurate pain relief.",
-    fullDescription:
-      "Ultrasound-guided pain management uses real-time imaging to place injections with pinpoint accuracy, improving outcomes and reducing risk. Dr. Navita Purohit Vyas has performed over 10,000 ultrasound-guided procedures. This radiation-free technique enables precise nerve blocks, joint injections, and soft tissue treatments. [Content to be updated by Dr. Navita]",
-    benefits: [
-      "Radiation-free, real-time precision",
-      "Higher accuracy than landmark-guided techniques",
-      "Reduced risk of complications",
-      "Suitable for a wide range of pain conditions",
-    ],
-    image:
-      "https://uat-icareheal.s3.ap-south-1.amazonaws.com/uatwebcontent/SERVICEPHOTO_ID_10295_CID_918_Ultrasound-Guided%20Interventional%20Pain%20Management.png",
-    seoTitle: "Ultrasound-Guided Pain Management in Mumbai | Dr. Navita Purohit Vyas",
-    seoDescription:
-      "Precision USG-guided nerve blocks and pain injections at Kokilaben Hospital. 10,000+ procedures by Dr. Navita Purohit Vyas. Book your consultation.",
-    keywords: [
-      "ultrasound guided pain management mumbai",
-      "usg guided nerve block mumbai",
-      "interventional pain management andheri",
-    ],
-  },
-  {
     slug: "regenerative-medicine-prp",
     name: "Regenerative Medicine (PRP)",
     shortDescription: "Platelet-Rich Plasma therapy to stimulate natural healing and tissue regeneration.",
@@ -109,68 +171,6 @@ export const SERVICE_LIST: Service[] = [
     seoDescription:
       "Platelet-Rich Plasma (PRP) therapy for joint, tendon, and spine pain in Mumbai. Over 4,000 PRP injections by Dr. Navita Purohit Vyas. Book now.",
     keywords: ["prp therapy mumbai", "platelet rich plasma injection mumbai", "regenerative medicine andheri mumbai"],
-  },
-  {
-    slug: "spine-pain-back-and-neck",
-    name: "Spine Pain: Back & Neck",
-    shortDescription: "Advanced treatment for chronic back and neck pain using minimally invasive techniques.",
-    fullDescription:
-      "Back and neck pain are among the most common and debilitating conditions. Dr. Navita Purohit Vyas offers a comprehensive range of spine pain treatments including epidural steroid injections, facet joint blocks, radiofrequency ablation, and PRP therapy, tailored to each patient's specific diagnosis. [Content to be updated by Dr. Navita]",
-    benefits: [
-      "Comprehensive diagnosis and treatment",
-      "Minimally invasive procedures",
-      "Radiofrequency ablation for long-term relief",
-      "Avoids unnecessary surgery",
-    ],
-    image:
-      "https://uat-icareheal.s3.ap-south-1.amazonaws.com/uatwebcontent/SERVICEPHOTO_ID_10297_CID_918.png",
-    seoTitle: "Back & Neck Pain Treatment in Mumbai | Dr. Navita Purohit Vyas",
-    seoDescription:
-      "Advanced treatment for chronic back and neck pain at Kokilaben Hospital, Mumbai. Epidural injections, RFA, PRP by Dr. Navita Purohit Vyas.",
-    keywords: [
-      "back pain specialist mumbai",
-      "neck pain treatment andheri",
-      "spine pain doctor mumbai",
-      "epidural injection mumbai",
-    ],
-  },
-  {
-    slug: "chronic-pelvic-pain",
-    name: "Chronic Pelvic Pain",
-    shortDescription: "Comprehensive approach to managing persistent pelvic pain conditions.",
-    fullDescription:
-      "Chronic pelvic pain is a complex condition that affects quality of life and is often under-diagnosed. Dr. Navita Purohit Vyas provides a multi-disciplinary approach including diagnostic nerve blocks, pelvic floor pain interventions, and neuromodulation techniques for lasting relief. [Content to be updated by Dr. Navita]",
-    benefits: [
-      "Multi-disciplinary diagnostic approach",
-      "Targeted nerve block procedures",
-      "Neuromodulation options",
-      "Compassionate and thorough evaluation",
-    ],
-    image:
-      "https://uat-icareheal.s3.ap-south-1.amazonaws.com/uatwebcontent/SERVICEPHOTO_ID_10298_CID_918.png",
-    seoTitle: "Chronic Pelvic Pain Treatment in Mumbai | Dr. Navita Purohit Vyas",
-    seoDescription:
-      "Expert treatment for chronic pelvic pain at Kokilaben Hospital, Mumbai. Nerve blocks and neuromodulation by Dr. Navita Purohit Vyas.",
-    keywords: ["chronic pelvic pain mumbai", "pelvic pain specialist andheri", "pelvic nerve block mumbai"],
-  },
-  {
-    slug: "joint-and-muscle-injuries",
-    name: "Joint & Muscle Injuries",
-    shortDescription: "Expert care for sports injuries, arthritis, and musculoskeletal conditions.",
-    fullDescription:
-      "Joint and muscle injuries — whether from sports, overuse, or degeneration — require an accurate diagnosis and targeted treatment. Dr. Navita Purohit Vyas uses ultrasound-guided injections, PRP therapy, and prolotherapy for conditions including shoulder, knee, hip, and ankle pain. [Content to be updated by Dr. Navita]",
-    benefits: [
-      "Ultrasound-guided precision injections",
-      "PRP for regenerative healing",
-      "Sports injury expertise",
-      "Minimally invasive — no surgery",
-    ],
-    image:
-      "https://uat-icareheal.s3.ap-south-1.amazonaws.com/uatwebcontent/SERVICEPHOTO_ID_10299_CID_918.png",
-    seoTitle: "Joint & Muscle Pain Treatment in Mumbai | Dr. Navita Purohit Vyas",
-    seoDescription:
-      "Expert care for joint pain, arthritis, and sports injuries in Mumbai. Ultrasound-guided injections and PRP by Dr. Navita Purohit Vyas.",
-    keywords: ["joint pain treatment mumbai", "sports injury specialist andheri", "muscle pain doctor mumbai"],
   },
   {
     slug: "headache-and-migraine",

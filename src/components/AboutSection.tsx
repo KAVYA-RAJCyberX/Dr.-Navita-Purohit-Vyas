@@ -43,7 +43,7 @@ export const AboutSection = () => {
             Dr. Navita Purohit Vyas
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Pioneering Advanced Pain Management and Neurorehabilitation
+            Head, Pain and Palliative Medicine, Consultant, Rehabilitation Medicine
           </p>
         </motion.div>
 
@@ -58,7 +58,7 @@ export const AboutSection = () => {
             <div className="relative">
               {/* Background decoration */}
               <div className="absolute inset-0 bg-gradient-to-br from-teal-light to-mint rounded-3xl transform rotate-3" />
-              
+
               {/* Main image */}
               <div className="relative bg-card rounded-3xl overflow-hidden shadow-card">
                 <img
@@ -99,17 +99,17 @@ export const AboutSection = () => {
           >
             <div className="prose prose-lg text-muted-foreground">
               <p>
-                Dr. Navita Purohit Vyas is a distinguished expert in Rehabilitation Medicine, 
-                specializing in Pain Management and Palliative Care at Kokilaben Dhirubhai 
-                Ambani Hospital, Mumbai. She is dedicated to providing advanced, evidence-based 
-                pain relief solutions for patients with chronic pain conditions, cancer-related 
+                Dr. Navita Purohit Vyas is a distinguished expert in Rehabilitation Medicine,
+                specializing in Pain Management and Palliative Care at Kokilaben Dhirubhai
+                Ambani Hospital, Mumbai. She is dedicated to providing advanced, evidence-based
+                pain relief solutions for patients with chronic pain conditions, cancer-related
                 pain, and complex musculoskeletal disorders.
               </p>
               <p>
-                Her expertise spans interventional pain procedures using ultrasound and 
-                fluoroscopic guidance, including transforaminal epidural injections, facet 
-                joint blocks, sympathetic plexus blocks, and radiofrequency ablation. She is 
-                highly skilled in treating neuropathic pain, myofascial pain syndromes, and 
+                Her expertise spans interventional pain procedures using ultrasound and
+                fluoroscopic guidance, including transforaminal epidural injections, facet
+                joint blocks, sympathetic plexus blocks, and radiofrequency ablation. She is
+                highly skilled in treating neuropathic pain, myofascial pain syndromes, and
                 degenerative spine disorders.
               </p>
             </div>

@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
 import { AboutSection } from "@/components/AboutSection";
+import { ProfessionalProfileSection } from "@/components/ProfessionalProfileSection";
 import { ServicesSection } from "@/components/ServicesSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { VideosSection } from "@/components/VideosSection";
@@ -28,6 +29,7 @@ const Index = () => {
       <main>
         <HeroSection />
         <AboutSection />
+        <ProfessionalProfileSection />
         <ServicesSection />
         <TestimonialsSection />
         <VideosSection />

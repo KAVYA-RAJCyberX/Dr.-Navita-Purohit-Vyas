@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, Mail, Menu, X, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -7,6 +7,7 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 const navLinks = [
   { name: "Home", href: "#home" },
   { name: "About Us", href: "#about" },
+  { name: "Professional Profile", href: "#profile" },
   { name: "Services", href: "#services" },
   { name: "Testimonials", href: "#testimonials" },
   { name: "Videos", href: "#videos" },
@@ -15,17 +16,31 @@ const navLinks = [
 
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+
+  // Detect scroll position to toggle transparent vs opaque header
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 60);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll(); // initialise on mount
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Pages that have a full background-image hero at the top
+  const hasHeroBackground =
+    location.pathname === "/" || location.pathname.startsWith("/services/");
+  const transparent = hasHeroBackground && !isScrolled && !isMenuOpen;
 
   const handleNavClick = (href: string) => {
     setIsMenuOpen(false);
     if (location.pathname === "/") {
-      // On home page — smooth scroll to section
       const el = document.querySelector(href);
       el?.scrollIntoView({ behavior: "smooth" });
     } else {
-      // On sub-page — navigate to home with hash anchor
       navigate("/" + href);
     }
   };
@@ -33,65 +48,81 @@ export const Header = () => {
   const handleBookAppointment = () => {
     setIsMenuOpen(false);
     if (location.pathname === "/") {
-      const el = document.querySelector("#appointment");
-      el?.scrollIntoView({ behavior: "smooth" });
+      document.querySelector("#appointment")?.scrollIntoView({ behavior: "smooth" });
     } else {
       navigate("/#appointment");
     }
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-md border-b border-border">
-      {/* Top bar */}
-      <div className="bg-primary/5 py-2">
-        <div className="container flex justify-between items-center text-sm">
-          <div className="flex items-center gap-6">
-            <a
-              href="tel:7208844245"
-              className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
-            >
-              <Phone className="w-4 h-4" />
-              <span className="hidden sm:inline">Call Us: 7208844245</span>
-            </a>
-            <a
-              href="mailto:drnavita.nv@gmail.com"
-              className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
-            >
-              <Mail className="w-4 h-4" />
-              <span className="hidden md:inline">drnavita.nv@gmail.com</span>
-            </a>
-          </div>
-          <Button
-            variant="hero"
-            size="sm"
-            onClick={handleBookAppointment}
-            className="hidden sm:flex"
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${transparent
+        ? "bg-transparent border-transparent"
+        : "bg-card/95 backdrop-blur-md border-b border-border shadow-sm"
+        }`}
+    >
+      {/* Top bar — hidden when transparent (over hero) */}
+      <AnimatePresence>
+        {!transparent && (
+          <motion.div
+            key="topbar"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3 }}
+            className="bg-primary/5 overflow-hidden"
           >
-            <Calendar className="w-4 h-4" />
-            Book Appointment
-          </Button>
-        </div>
-      </div>
+            <div className="container flex justify-between items-center text-sm py-2">
+              <div className="flex items-center gap-6">
+                <a
+                  href="tel:7208844245"
+                  className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
+                >
+                  <Phone className="w-4 h-4" />
+                  <span className="hidden sm:inline">Call Us: 7208844245</span>
+                </a>
+                <a
+                  href="mailto:drnavita.nv@gmail.com"
+                  className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
+                >
+                  <Mail className="w-4 h-4" />
+                  <span className="hidden md:inline">drnavita.nv@gmail.com</span>
+                </a>
+              </div>
+              <Button
+                variant="hero"
+                size="sm"
+                onClick={handleBookAppointment}
+                className="hidden sm:flex"
+              >
+                <Calendar className="w-4 h-4" />
+                Book Appointment
+              </Button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Main nav */}
-      <div className="container py-4">
+      <div className="container py-3">
         <div className="flex items-center justify-between">
-          {/* Logo — always navigates to home */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-          >
+          {/* Logo */}
+          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
             <Link to="/" className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-teal to-teal-dark flex items-center justify-center flex-shrink-0">
-                <span className="text-primary-foreground font-display font-bold text-xl">
-                  NV
-                </span>
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal to-teal-dark flex items-center justify-center flex-shrink-0">
+                <span className="text-primary-foreground font-display font-bold text-lg">NV</span>
               </div>
               <div>
-                <p className="font-display font-bold text-lg text-foreground leading-tight">
+                <p
+                  className={`font-display font-bold text-base leading-tight transition-colors duration-300 ${transparent ? "text-white" : "text-foreground"
+                    }`}
+                >
                   Dr. Navita Purohit Vyas
                 </p>
-                <p className="text-xs text-muted-foreground">
+                <p
+                  className={`text-xs transition-colors duration-300 ${transparent ? "text-white/70" : "text-muted-foreground"
+                    }`}
+                >
                   Pain and Palliative Medicine Specialist
                 </p>
               </div>
@@ -105,26 +136,38 @@ export const Header = () => {
                 key={link.name}
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
+                transition={{ delay: index * 0.07 }}
                 onClick={() => handleNavClick(link.href)}
-                className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-all duration-300"
+                className={`px-3 py-2 text-sm font-medium rounded-lg transition-all duration-300 ${transparent
+                  ? "text-white/90 hover:text-white hover:bg-white/10"
+                  : "text-muted-foreground hover:text-primary hover:bg-primary/5"
+                  }`}
               >
                 {link.name}
               </motion.button>
             ))}
+            {/* Show book appointment button in nav when transparent (top bar hidden) */}
+            {transparent && (
+              <Button
+                variant="hero"
+                size="sm"
+                onClick={handleBookAppointment}
+                className="ml-2 bg-white/20 hover:bg-white/30 text-white border border-white/30 backdrop-blur-sm"
+              >
+                <Calendar className="w-4 h-4" />
+                Book Appointment
+              </Button>
+            )}
           </nav>
 
           {/* Mobile menu toggle */}
           <button
-            className="lg:hidden p-2 rounded-lg hover:bg-primary/5 transition-colors"
+            className={`lg:hidden p-2 rounded-lg transition-colors ${transparent ? "text-white hover:bg-white/10" : "hover:bg-primary/5"
+              }`}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           >
-            {isMenuOpen ? (
-              <X className="w-6 h-6" />
-            ) : (
-              <Menu className="w-6 h-6" />
-            )}
+            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>

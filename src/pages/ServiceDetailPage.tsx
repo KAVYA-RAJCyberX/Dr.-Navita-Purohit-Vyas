@@ -59,7 +59,7 @@ const ServiceDetailPage = () => {
             <Header />
 
             {/* Hero */}
-            <section className="relative pt-32 pb-20 overflow-hidden">
+            <section className="relative pt-24 pb-20 overflow-hidden">
                 {/* Background image */}
                 <div className="absolute inset-0 z-0">
                     <img
